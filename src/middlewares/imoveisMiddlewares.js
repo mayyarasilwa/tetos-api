@@ -13,17 +13,18 @@ function validarDados(req, res, next) {
         "banheiros",
         "tipo_id"
     ];
-    const dados = req.body;
-    
-    let campoAusentes = colunas.filter(chave => !Object.keys(dados).includes(chave));
 
-    if(campoAusentes.length > 0){
-        res.json(campoAusentes.map(campo => {
-            return {
-                type: "warning",
-                description: `Coluna ${campo} não informada`
-            }
-        }))
+    const dados = req.body;
+
+    let campoAusentes = colunas.filter(
+        chave => !Object.keys(dados).includes(chave)
+    );
+
+    if (campoAusentes.length > 0) {
+        return res.status(400).json({
+            type: "warning",
+            description: `Campos não informados: ${campoAusentes.join(", ")}`
+        });
     }
 
     next();

@@ -17,7 +17,8 @@ function usuarioAutenticado(req, res, next) {
             res.status(401).json({
                 type: "warning",
                 description: "Token inválido"
-            })
+            });
+            return;
         }
 
         next();

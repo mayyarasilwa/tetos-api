@@ -12,6 +12,7 @@ const app = express();
 
 app.use(cors()); //permite que requisições externas acessem as rotas
 app.use(express.json()); //transforma o JSON do corpo da requisição em JS
+app.use("/uploads", express.static("uploads"));
 
 app.get("/", (req, res) => {
     res.send("Olá mundo");
